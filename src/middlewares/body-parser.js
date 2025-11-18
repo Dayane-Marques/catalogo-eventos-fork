@@ -1,5 +1,5 @@
-import { json } from 'express';
-
-const bodyParser = json();
-
-export default bodyParser;
+const contentType = (req, res, next) => {
+  res.type('json');
+  next();
+};
+module.exports = contentType;
